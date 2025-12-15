@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Sabor Escondido - Cocina de Autor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables y Reset Básico */
+        :root {
+            --color-primary: #556B2F; /* Verde Oliva Oscuro */
+            --color-secondary: #F5F5DC; /* Beige/Crema */
+            --color-accent: #CD853F; /* Marrón Dorado */
+            --color-dark: #333;
+            --color-light: #fff;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Roboto', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: var(--color-dark);
+            background-color: var(--color-light);
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-primary);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            margin-bottom: 0.5em;
+            color: var(--color-primary);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 2em 0;
+        }
+
+        /* --- Encabezado y Navegación --- */
+        header {
+            background: var(--color-primary);
+            color: var(--color-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1em 5%;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--color-light);
+        }
+
+        .nav-links li {
+            display: inline;
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: var(--color-light);
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-secondary);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--color-light);
+            margin: 4px 0;
+            transition: 0.4s;
+        }
+
+        /* --- Hero Principal --- */
+        #hero {
+            height: 80vh;
+            background: url('https://picsum.photos/1600/900?random=1') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-content {
+            position: relative;
+            color: var(--color-light);
+        }
+
+        .hero-content h1 {
+            font-size: 4em;
+            color: var(--color-light);
+            margin-bottom: 0.2em;
+        }
+
+        .hero-content p {
+            font-size: 1.5em;
+            margin-bottom: 1.5em;
+            font-family: var(--font-heading);
+        }
+
+        .btn {
+            background: var(--color-accent);
+            color: var(--color-light);
+            padding: 0.8em 2em;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #D2B48C; /* Tono más claro */
+        }
+
+        /* --- Secciones Generales --- */
+        section {
+            padding: 4em 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 1.5em;
+        }
+        
+        /* --- Sobre Nosotros --- */
+        #about {
+            background-color: var(--color-secondary);
+        }
+
+        #about-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            max-width: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            display: block;
+        }
+
+        /* --- Menú --- */
+        #menu {
+            text-align: center;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 2em;
+        }
+
+        .menu-item {
+            background: var(--color-light);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eee;
+        }
+
+        .menu-item h3 {
+            font-size: 1.5em;
+            margin-bottom: 0.2em;
+            color: var(--color-dark);
+        }
+
+        .menu-item p {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 0.5em;
+        }
+
+        .menu-item .price {
+            font-weight: 700;
+            color: var(--color-accent);
+            display: block;
+            margin-top: 0.5em;
+        }
+
+        /* --- Galería --- */
+        #gallery {
+            background-color: var(--color-secondary);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- Reservas --- */
+        #reservations {
+            text-align: center;
+        }
+
+        #reservation-form {
+            max-width: 600px;
+            margin: 2em auto 0;
+            padding: 30px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 700;
+            color: var(--color-dark);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .form-group input[type="submit"] {
+            background: var(--color-primary);
+            color: var(--color-light);
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .form-group input[type="submit"]:hover {
+            background: #6B8E23; /* Tono más claro */
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--color-dark);
+            color: var(--color-light);
+            padding: 3em 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            text-align: left;
+            margin-bottom: 2em;
+        }
+
+        .footer-section {
+            flex-basis: 25%;
+            min-width: 200px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2em;
+            margin-bottom: 1em;
+            color: var(--color-accent);
+            font-family: var(--font-heading);
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: var(--color-light);
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+        }
+
+        .copyright {
+            border-top: 1px solid #444;
+            padding-top: 1em;
+            font-size: 0.9em;
+        }
+
+        /* --- Responsividad --- */
+        @media (max-width: 800px) {
+            .navbar {
+                padding: 1em 5%;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                position: absolute;
+                top: 60px; /* Ajustar a la altura del header */
+                left: 0;
+                background-color: var(--color-primary);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 0;
+                padding: 15px 0;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 3em;
+            }
+
+            .hero-content p {
+                font-size: 1.2em;
+            }
+
+            #about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-image {
+                order: -1; /* Mueve la imagen arriba en móvil */
+                max-width: 100%;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-section {
+                flex-basis: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="#hero" class="logo">Sabor Escondido</a>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">Nosotros</a></li>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#gallery">Galería</a></li>
+                <li><a href="#reservations">Reservas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Sabor Escondido</h1>
+            <p>Cocina de Autor con Raíces Mediterráneas</p>
+            <a href="#reservations" class="btn">¡Reserva tu Mesa Ahora!</a>
+        </div>
+    </section>
+
+    <section id="about" class="container">
+        <h2 class="section-heading">Nuestra Historia</h2>
+        <div id="about-content">
+            <div class="about-text">
+                <p>Nacimos de la pasión por los ingredientes frescos y la **tradición culinaria mediterránea**. Sabor Escondido no es solo un restaurante, es un viaje a través de los aromas del olivar y el mar. Nuestro chef, el reconocido **Aarón Vidal**, combina técnicas ancestrales con un toque moderno y atrevido.</p>
+                <p>Cada plato es una obra de arte diseñada para despertar tus sentidos. Te invitamos a descubrir el sabor escondido en cada rincón de nuestra cocina.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://picsum.photos/400/300?random=2" alt="Interior del restaurante Sabor Escondido">
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="menu" class="container">
+        <h2 class="section-heading">Nuestro Menú</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <h3>Pulpo a la Llama y Papas Moradas</h3>
+                <p>Tentáculos de pulpo en parrilla, aceite de pimentón de la Vera y emulsión de papa morada trufada.</p>
+                <span class="price">$28.00</span>
+            </div>
+            <div class="menu-item">
+                <h3>Risotto de Setas Silvestres y Parmesano</h3>
+                <p>Arroz carnaroli cremoso, mezcla de setas de temporada, toque de aceite de oliva virgen extra y lascas de parmesano.</p>
+                <span class="price">$22.50</span>
+            </div>
+            <div class="menu-item">
+                <h3>Atún Sellado con Sésamo y Soja</h3>
+                <p>Lomo de atún sellado en costra de sésamo blanco y negro, con reducción de soja, jengibre y cítricos.</p>
+                <span class="price">$31.00</span>
+            </div>
+            <div class="menu-item">
+                <h3>Cordero Confitado con Miel y Romero</h3>
+                <p>Pierna de cordero cocida a baja temperatura por 12 horas, glaseada con miel de azahar y romero fresco.</p>
+                <span class="price">$29.90</span>
+            </div>
+            <div class="menu-item">
+                <h3>Esfera de Chocolate Amargo</h3>
+                <p>Mousse de chocolate al 70% encapsulada en una esfera crujiente, servida con coulis de frutos rojos.</p>
+                <span class="price">$10.50</span>
+            </div>
+            <div class="menu-item">
+                <h3>Tarta Tatín de Verduras de Estación</h3>
+                <p>Versión salada de la tarta, con calabaza, espárragos y cebolla caramelizada, sobre base de hojaldre.</p>
+                <span class="price">$19.00</span>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-heading">Nuestros Espacios</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://picsum.photos/400/200?random=3" alt="Plato 1"></div>
+                <div class="gallery-item"><img src="https://picsum.photos/400/200?random=4" alt="Interior del comedor"></div>
+                <div class="gallery-item"><img src="https://picsum.photos/400/200?random=5" alt="Plato 2"></div>
+                <div class="gallery-item"><img src="https://picsum.photos/400/200?random=6" alt="Terraza exterior"></div>
+                <div class="gallery-item"><img src="https://picsum.photos/400/200?random=7" alt="Chef trabajando"></div>
+                <div class="gallery-item"><img src="https://picsum.photos/400/200?random=8" alt="Botellas de vino"></div>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="reservations" class="container">
+        <h2 class="section-heading">Haz tu Reserva</h2>
+        <form id="reservation-form">
+            <div class="form-group">
+                <label for="name">Nombre Completo</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Correo Electrónico</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="date">Fecha</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            <div class="form-group">
+                <label for="time">Hora</label>
+                <select id="time" name="time" required>
+                    <option value="20:00">20:00</option>
+                    <option value="21:00">21:00</option>
+                    <option value="22:00">22:00</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="guests">Nº Personas</label>
+                <input type="number" id="guests" name="guests" min="1" max="10" value="2" required>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Confirmar Reserva">
+            </div>
+        </form>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>Sabor Escondido</h4>
+                <p>Cocina de Autor Mediterránea</p>
+                <p>Sirviendo calidad desde 2010.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <ul>
+                    <li>📞 +34 91 555 1234 (Ficticio)</li>
+                    <li>📧 info@saborescondido.com</li>
+                    <li>📍 Calle de los Sabores, 45 - 28001 Madrid (Ficticio)</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Horarios</h4>
+                <ul>
+                    <li>**Lunes - Sábado:** 13:00 - 15:30 | 20:00 - 23:30</li>
+                    <li>**Domingo:** Cerrado</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">TripAdvisor</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Sabor Escondido. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Lógica del Menú Móvil
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelector('.nav-links');
+
+            mobileMenu.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+
+            // Cerrar el menú al hacer clic en un enlace (en móvil)
+            document.querySelectorAll('.nav-links a').forEach(item => {
+                item.addEventListener('click', () => {
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                    }
+                });
+            });
+
+            // 2. Lógica del Formulario de Reserva
+            const reservationForm = document.getElementById('reservation-form');
+
+            reservationForm.addEventListener('submit', function(event) {
+                event.preventDefault(); // Detiene el envío real del formulario
+
+                const name = document.getElementById('name').value;
+                const date = document.getElementById('date').value;
+                const time = document.getElementById('time').value;
+                const guests = document.getElementById('guests').value;
+
+                // Mensaje de confirmación ficticio
+                alert(`¡Reserva confirmada!\n\nDatos de la reserva:\nNombre: ${name}\nFecha: ${date}\nHora: ${time}\nPersonas: ${guests}\n\nGracias por elegir Sabor Escondido. Recibirás una confirmación por correo.`);
+
+                // Opcional: Limpiar el formulario después del envío
+                reservationForm.reset();
+            });
+        });
+    </script>
+
+</body>
+</html>
